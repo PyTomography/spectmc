@@ -224,4 +224,4 @@ The interaction data and emission lines inside the package, and where they come 
 
 ## Licence
 
-No licence has been chosen yet. Until one is added, all rights are reserved.
+MIT, see [LICENSE](https://github.com/PyTomography/spectmc/blob/main/LICENSE).

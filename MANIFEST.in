@@ -1,4 +1,4 @@
-include README.md DATA.md
+include README.md DATA.md LICENSE
 recursive-include tests *.py
 recursive-include examples *.py
 recursive-include tools *.py

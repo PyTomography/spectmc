@@ -8,10 +8,12 @@ dynamic = ["version"]
 description = "A Monte Carlo SPECT simulator on the GPU: energy spectra, projections, back projection and point spread functions"
 readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "MIT License" }
 authors = [{ name = "Luke Polson", email = "lukepolson@outlook.com" }]
 keywords = ["SPECT", "Monte Carlo", "nuclear medicine", "gamma camera", "GPU", "CUDA", "medical imaging"]
 classifiers = [
     "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
     "Topic :: Scientific/Engineering :: Physics",
