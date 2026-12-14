@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spectmc"
+dynamic = ["version"]
+description = "A Monte Carlo SPECT simulator on the GPU: energy spectra, projections, back projection and point spread functions"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Luke Polson", email = "lukepolson@outlook.com" }]
+keywords = ["SPECT", "Monte Carlo", "nuclear medicine", "gamma camera", "GPU", "CUDA", "medical imaging"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: GPU :: NVIDIA CUDA",
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "torch>=2.2"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dicom = ["pydicom>=3.0"]
+test = ["pytest>=7"]
+docs = ["sphinx>=8", "myst-nb", "furo", "sphinx-copybutton", "sphinx-design", "matplotlib", "ipykernel", "nbclient"]
+
+[project.urls]
+Repository = "https://github.com/PyTomography/spectmc"
+Issues = "https://github.com/PyTomography/spectmc/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "spectmc.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+spectmc = ["data/*", "_engine/*.cu"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: builds a camera table and a back projector (minutes)"]
+addopts = "-m 'not slow'"

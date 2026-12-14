@@ -1,0 +1,158 @@
+{
+ "water": {
+  "density_g_cm3": 1.0,
+  "mass_fractions": {
+   "H": 0.111894,
+   "O": 0.888106
+  },
+  "source": "H2O"
+ },
+ "air": {
+  "density_g_cm3": 0.00120479,
+  "mass_fractions": {
+   "C": 0.000124,
+   "N": 0.755268,
+   "O": 0.231781,
+   "Ar": 0.012827
+  },
+  "source": "NIST, Air, Dry (near sea level)"
+ },
+ "aluminium": {
+  "density_g_cm3": 2.6989,
+  "mass_fractions": {
+   "Al": 1.0
+  },
+  "source": "element"
+ },
+ "lead": {
+  "density_g_cm3": 11.34,
+  "mass_fractions": {
+   "Pb": 1.0
+  },
+  "source": "element"
+ },
+ "tungsten": {
+  "density_g_cm3": 19.25,
+  "mass_fractions": {
+   "W": 1.0
+  },
+  "source": "element"
+ },
+ "copper": {
+  "density_g_cm3": 8.96,
+  "mass_fractions": {
+   "Cu": 1.0
+  },
+  "source": "element"
+ },
+ "nai": {
+  "density_g_cm3": 3.667,
+  "mass_fractions": {
+   "Na": 0.15337289885973363,
+   "I": 0.8466271011402664
+  },
+  "source": "NaI, stoichiometric (thallium activator ignored)"
+ },
+ "csi": {
+  "density_g_cm3": 4.5,
+  "mass_fractions": {
+   "Cs": 0.5115468996574419,
+   "I": 0.488453100342558
+  },
+  "source": "CsI, stoichiometric (activator ignored)"
+ },
+ "pmt": {
+  "density_g_cm3": 1.4718,
+  "mass_fractions": {
+   "B": 0.04,
+   "O": 0.54,
+   "Na": 0.028,
+   "Al": 0.012,
+   "Si": 0.377,
+   "K": 0.003
+  },
+  "source": "a borosilicate glass: the light guide and photomultipliers behind a crystal as one slab"
+ },
+ "pmma": {
+  "density_g_cm3": 1.19,
+  "mass_fractions": {
+   "H": 0.080538,
+   "C": 0.599848,
+   "O": 0.319614
+  },
+  "source": "C5H8O2"
+ },
+ "soft tissue": {
+  "density_g_cm3": 1.06,
+  "mass_fractions": {
+   "H": 0.102,
+   "C": 0.143,
+   "N": 0.034,
+   "O": 0.708,
+   "Na": 0.002,
+   "P": 0.003,
+   "S": 0.003,
+   "Cl": 0.002,
+   "K": 0.003
+  },
+  "source": "ICRU Report 44 (1989), Tissue, Soft"
+ },
+ "muscle": {
+  "density_g_cm3": 1.05,
+  "mass_fractions": {
+   "H": 0.102,
+   "C": 0.143,
+   "N": 0.034,
+   "O": 0.71,
+   "Na": 0.001,
+   "P": 0.002,
+   "S": 0.003,
+   "Cl": 0.001,
+   "K": 0.004
+  },
+  "source": "ICRU Report 44 (1989), Muscle, Skeletal"
+ },
+ "adipose": {
+  "density_g_cm3": 0.95,
+  "mass_fractions": {
+   "H": 0.114,
+   "C": 0.598,
+   "N": 0.007,
+   "O": 0.278,
+   "Na": 0.001,
+   "S": 0.001,
+   "Cl": 0.001
+  },
+  "source": "ICRU Report 44 (1989), Adipose Tissue"
+ },
+ "lung": {
+  "density_g_cm3": 1.05,
+  "mass_fractions": {
+   "H": 0.103,
+   "C": 0.105,
+   "N": 0.031,
+   "O": 0.749,
+   "Na": 0.002,
+   "P": 0.002,
+   "S": 0.003,
+   "Cl": 0.003,
+   "K": 0.002
+  },
+  "source": "ICRU Report 44 (1989), Lung Tissue (its density without air; a voxel carries its own)"
+ },
+ "bone": {
+  "density_g_cm3": 1.92,
+  "mass_fractions": {
+   "H": 0.034,
+   "C": 0.155,
+   "N": 0.042,
+   "O": 0.435,
+   "Na": 0.001,
+   "Mg": 0.002,
+   "P": 0.103,
+   "S": 0.003,
+   "Ca": 0.225
+  },
+  "source": "ICRU Report 44 (1989), Bone, Cortical"
+ }
+}

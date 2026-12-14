@@ -1,0 +1,6 @@
+/* spectmc docs: quiet, wide enough for figures */
+.content { max-width: 56em; }
+.cell_output img { background: #fff; border-radius: 3px; }
+div.cell div.cell_input, div.cell details.hide > summary { border-left-color: var(--color-brand-primary); }
+table.routines td:first-child, table.routines th:first-child { white-space: nowrap; }
+.sd-card-title { font-weight: 600; }
