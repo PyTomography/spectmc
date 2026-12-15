@@ -17,7 +17,7 @@ solution, branching included). A daughter that lives as long as the first nuclid
 second part only (Po-213, reached from At-217 through Rn-217 in 0.007 % of decays).
 
 The data are DDEP's recommended values (Decay Data Evaluation Project, published by LNHB): half-lives, decay branches
-and photon emissions per nuclide (``DATA.md``).
+and photon emissions per nuclide (``DATA.md``). DDEP has not evaluated Tb-161: its data are ENSDF's, through NuDat 3.
 """
 from __future__ import annotations
 

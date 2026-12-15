@@ -1499,6 +1499,180 @@
     "sha256": "43c0414dcc3c9a9766fbfaf1afc820868d75dd508c245397a9caaab88b53aeaa"
    }
   },
+  "Tb-161": {
+   "half_life_s": 600739.2,
+   "branches": [
+    [
+     "B-",
+     "Dy-161",
+     1.0
+    ]
+   ],
+   "photons": [
+    [
+     18.15,
+     0.00021
+    ],
+    [
+     25.65135,
+     0.232
+    ],
+    [
+     28.701,
+     0.00037
+    ],
+    [
+     43.81,
+     0.0006
+    ],
+    [
+     45.208,
+     0.063
+    ],
+    [
+     45.988,
+     0.112
+    ],
+    [
+     48.91533,
+     0.17
+    ],
+    [
+     51.947,
+     0.0117
+    ],
+    [
+     52.113,
+     0.0226
+    ],
+    [
+     53.476,
+     0.0075
+    ],
+    [
+     57.1917,
+     0.0179
+    ],
+    [
+     59.243,
+     0.000222
+    ],
+    [
+     74.56669,
+     0.102
+    ],
+    [
+     77.422,
+     0.0006
+    ],
+    [
+     81.27,
+     2.2e-05
+    ],
+    [
+     84.73,
+     4.2e-06
+    ],
+    [
+     87.941,
+     0.00183
+    ],
+    [
+     100.5,
+     1e-06
+    ],
+    [
+     103.065,
+     0.00101
+    ],
+    [
+     106.113,
+     0.00078
+    ],
+    [
+     112.6,
+     1.1e-06
+    ],
+    [
+     131.8,
+     1.02e-06
+    ],
+    [
+     138.3,
+     8e-06
+    ],
+    [
+     212.8,
+     3.9e-07
+    ],
+    [
+     238.57,
+     2.26e-05
+    ],
+    [
+     286.481,
+     0.000143
+    ],
+    [
+     292.401,
+     0.00058
+    ],
+    [
+     315.1,
+     5.5e-06
+    ],
+    [
+     319.66,
+     3.3e-05
+    ],
+    [
+     341.4,
+     3.5e-05
+    ],
+    [
+     343.63,
+     0.000133
+    ],
+    [
+     348.2,
+     5.7e-06
+    ],
+    [
+     376.81,
+     6.1e-06
+    ],
+    [
+     392.57,
+     2.1e-05
+    ],
+    [
+     418.47,
+     8.1e-05
+    ],
+    [
+     425.8,
+     3e-06
+    ],
+    [
+     475.658,
+     0.000182
+    ],
+    [
+     506.68,
+     8.5e-06
+    ],
+    [
+     550.249,
+     0.00036
+    ]
+   ],
+   "evaluation": "ENSDF: C. W. Reich, Nuclear Data Sheets 112, 2497 (2011); half-life 6.953 d: Duran et al., Appl Radiat Isot 159, 109085 (2020)",
+   "table": {
+    "url": "https://www.nndc.bnl.gov/nudat3/",
+    "retrieved_utc": "2026-11-14",
+    "note": "NNDC NuDat 3 decay radiation: gammas and Dy K x-rays above 15 keV. Not a DDEP evaluation: DDEP has none."
+   }
+  },
   "Tc-99": {
    "half_life_s": 6674000000000.0,
    "branches": [
@@ -1900,11 +2074,11 @@
  "chain_ends": {
   "Bi-209": "no DDEP table (stable, or not evaluated)",
   "Cd-111": "no DDEP table (stable, or not evaluated)",
+  "Dy-161": "no DDEP table (stable, or not evaluated)",
   "Hf-177": "no DDEP table (stable, or not evaluated)",
   "Pb-208": "no DDEP table (stable, or not evaluated)",
   "Ra-221": "no DDEP table (stable, or not evaluated)",
   "Ru-99": "no DDEP table (stable, or not evaluated)",
-  "Tb-161": "no DDEP table (stable, or not evaluated)",
   "Th-227": "no DDEP table (stable, or not evaluated)",
   "Tl-203": "no DDEP table (stable, or not evaluated)",
   "Xe-131": "no DDEP table (stable, or not evaluated)"
