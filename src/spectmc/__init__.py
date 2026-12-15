@@ -40,7 +40,7 @@ def mass_attenuation(material: str, energy_keV):
     return _load_material(material).mu_mass(energy_keV)
 
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 __all__ = ["AngularResponse", "BackProjector", "Camera", "Collimator", "Components", "EnergyResolution", "PSFKernels", "Patient", "Phantom", "Simulator", "Source",
            "Spectrum", "angular_response", "cache_dir", "camera_table", "energy_resolution", "mass_attenuation", "materials", "nuclides",
            "phantoms", "physics", "psf_kernels", "source", "sources"]

@@ -55,15 +55,19 @@ Other compositions and other tables: `Material.from_elements`, `Material.from_ta
 ## `nuclides.json`: decay data
 
 Per nuclide: its half-life, its decay branches (mode, daughter, fraction of decays) and its own photon emissions
-(gamma rays and x-rays) at or above 10 keV, in photons per decay of that nuclide. 18 nuclides: Ac-225, At-217,
+(gamma rays and x-rays) at or above 10 keV, in photons per decay of that nuclide. 19 nuclides: Ac-225, At-217,
 Bi-212, Bi-213, Fr-221, I-131, In-111, Lu-177, Pb-203, Pb-209, Pb-212, Po-212, Po-213, Rn-217, Tc-99, Tc-99m,
-Tl-208, Tl-209. Daughters without a table (stable ones such as Bi-209, Pb-208 and Hf-177, or Ra-221, which DDEP has
+Tb-161, Tl-208, Tl-209. Daughters without a table (stable ones such as Bi-209, Pb-208 and Hf-177, or Ra-221, which DDEP has
 not evaluated) end a chain.
 
 The values are the recommended data of the Decay Data Evaluation Project (DDEP), published by Laboratoire National
 Henri Becquerel (LNHB, CEA) through Nucléide-Lara (`http://www.lnhb.fr/nuclides/<Nuclide>.lara.txt`, retrieved
 5 October 2026), unmodified. Each nuclide's record keeps its evaluation and the URL, retrieval time and SHA-256 of
 its table. Cite the DDEP evaluation of a nuclide when its data are used.
+
+Tb-161 is the exception: DDEP has no evaluation of it. Its photons are ENSDF's (C. W. Reich, Nuclear Data Sheets 112,
+2497 (2011)) as NNDC's NuDat 3 gives them (retrieved 14 November 2026): the gamma rays, and the Dy K x-rays (45 to 53
+keV). Its half-life is 6.953 d (Duran et al., Appl Radiat Isot 159, 109085 (2020)); ENSDF has 6.89 d.
 
 `tools/export_nuclides.py` wrote the file once from the transcription of those tables that spectarf 0.1.0 (MIT
 licence) carries, `data/ddep/ddep_lines.json`; it keeps each table's own rows only (Pb-212's table also lists Bi-212's
@@ -80,6 +84,7 @@ sources of spectmc 0.1 these are the lines it shipped, unchanged:
 | In-111 | In-111 | 2.6751 |
 | I-131 | I-131 | 1.0559 |
 | Pb-203 | Pb-203 | 2.0624 |
+| Tb-161 (since 0.3.1) | Tb-161 | 0.7460 |
 | Pb-212 + daughters | Pb-212, Bi-212, Tl-208 | 2.1296 |
 | Ac-225 + daughters | Ac-225, Fr-221, At-217, Bi-213, Po-213, Tl-209 | 0.8687 |
 | Ac-225 + daughters before Bi-213 | Ac-225, Fr-221, At-217 | 0.4755 |

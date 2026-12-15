@@ -275,3 +275,13 @@ def test_a_source_from_your_own_lines():
     assert spectmc.source(mine) is mine and mine.photons_per_decay == pytest.approx(0.885)
     assert "140 keV only" in mine.describe()
     assert spectmc.physics.nuclide("Lu-177")["half_life_s"] == pytest.approx(574070.0)
+
+
+def test_tb161():
+    """Not in DDEP: ENSDF's lines, the Dy K x-rays included, under the same names as any other nuclide."""
+    tb = spectmc.source("Tb-161 + daughters")
+    assert tb.members == ("Tb-161",) and "Dy-161" in tb.left_out
+    assert tb.lines.total == pytest.approx(0.7460, abs=1e-4)
+    for keV, per_decay in [(25.651, 0.232), (48.915, 0.170), (74.567, 0.102), (45.208, 0.063), (45.988, 0.112)]:
+        assert _line(tb, keV) == pytest.approx(per_decay, rel=1e-6)
+    assert spectmc.physics.nuclide("Tb-161")["half_life_s"] == pytest.approx(6.953 * 86400)

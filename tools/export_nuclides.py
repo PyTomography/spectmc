@@ -7,7 +7,8 @@ table's URL, retrieval time and SHA-256. Kept per nuclide: its half-life, its de
 emissions (gamma rays and x-rays) at or above 10 keV, the lowest energy the transport follows, in photons per decay.
 A table can also list its daughters' emissions (Pb-212's lists Bi-212's and Tl-208's): those rows are skipped, since
 each daughter's own table gives them. Nuclides without a table (stable ones, or ones DDEP has not evaluated) are listed
-as ends of chains. Run once; the output is committed with the library.
+as ends of chains. Run once; the output is committed with the library. Tb-161, which DDEP has not evaluated,
+was added to it by hand (``DATA.md``): running this again drops it.
 """
 from __future__ import annotations
 
