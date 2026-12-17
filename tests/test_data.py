@@ -285,3 +285,31 @@ def test_tb161():
     for keV, per_decay in [(25.651, 0.232), (48.915, 0.170), (74.567, 0.102), (45.208, 0.063), (45.988, 0.112)]:
         assert _line(tb, keV) == pytest.approx(per_decay, rel=1e-6)
     assert spectmc.physics.nuclide("Tb-161")["half_life_s"] == pytest.approx(6.953 * 86400)
+
+
+def test_the_backend_is_metal_on_apple_silicon_and_the_cpu_with_a_warning_without_its_bindings(monkeypatch):
+    import importlib.util
+    import platform
+    import warnings
+
+    from spectmc._engine import device, nvrtc
+
+    def no_cuda():
+        raise OSError("no CUDA driver")
+
+    monkeypatch.delenv("SPECTMC_BACKEND", raising=False)
+    monkeypatch.setattr(nvrtc, "_load_cuda", no_cuda)
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setattr(platform, "machine", lambda: "arm64")
+    monkeypatch.setattr(importlib.util, "find_spec", lambda name: object())
+    assert device._choose() == "metal"
+    monkeypatch.setattr(importlib.util, "find_spec", lambda name: None)
+    with pytest.warns(RuntimeWarning, match="pip install pyobjc-framework-Metal"):
+        assert device._choose() == "cpu"
+    with warnings.catch_warnings():                  # no warning when the CPU is asked for, or on other machines
+        warnings.simplefilter("error")
+        monkeypatch.setenv("SPECTMC_BACKEND", "cpu")
+        assert device._choose() == "cpu"
+        monkeypatch.delenv("SPECTMC_BACKEND")
+        monkeypatch.setattr(sys, "platform", "linux")
+        assert device._choose() == "cpu"

@@ -22,10 +22,17 @@ pip install torch --index-url https://download.pytorch.org/whl/cu128     # a CUD
 pip install spectmc
 ```
 
-Needs an NVIDIA GPU and a CUDA build of PyTorch: install that first, because on Windows `pip install torch` alone
-gives a build without CUDA. The kernels are CUDA C++ compiled at first use with the NVRTC that PyTorch ships, so no
+On Windows and Linux it needs an NVIDIA GPU and a CUDA build of PyTorch: install that first, because on Windows
+`pip install torch` alone gives a build without CUDA. The kernels are CUDA C++ compiled at first use with the NVRTC that PyTorch ships, so no
 compiler or CUDA toolkit has to be installed. Dependencies: NumPy, SciPy, PyTorch; `pip install spectmc[plot]` adds
 Matplotlib for `Phantom.show()`. Developed and tested on Windows.
+
+On a Mac with Apple Silicon the kernels run on the Apple GPU through Metal: `pip install spectmc` is all it takes (it
+installs PyObjC's Metal bindings there; no Xcode needed). The same CUDA C++ source is translated to the Metal Shading
+Language at first use.
+
+Without an NVIDIA or Apple GPU the kernels are compiled with the system's C++ compiler (`c++`) and run on the CPU's
+cores, which is slow but gives the same results. `SPECTMC_BACKEND=cuda`, `metal` or `cpu` chooses.
 
 ## Use
 

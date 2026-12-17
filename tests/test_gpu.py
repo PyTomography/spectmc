@@ -8,10 +8,10 @@ import pytest
 
 import spectmc
 from spectmc._engine import engine as E
-from spectmc._engine import nvrtc
+from spectmc._engine import device
 from spectmc._engine.physics import Lines
 
-gpu = pytest.mark.skipif(not nvrtc.available()[0], reason="no CUDA GPU")
+gpu = pytest.mark.skipif(not device.available()[0], reason="no CUDA GPU and no C++ compiler")
 CAMERA = spectmc.Camera(spectmc.Collimator(1.11, 0.16, 24.05), crystal_mm=9.525,
                         energy_resolution=spectmc.energy_resolution(-0.534, 0.946, 0.006), intrinsic_fwhm_mm=3.8,
                         name="test-LEHR")
@@ -268,6 +268,8 @@ def test_memory_pytorch_holds_in_reserve_is_asked_back_when_an_allocation_fails(
 
     if not torch.cuda.is_available():
         pytest.skip("PyTorch without CUDA holds no device memory")
+    from spectmc._engine import nvrtc
+
     nvrtc.init()
     cu, real, calls = nvrtc._load_cuda(), nvrtc._load_cuda().cuMemAlloc_v2, {"alloc": 0, "emptied": 0}
 

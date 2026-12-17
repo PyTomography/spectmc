@@ -54,7 +54,7 @@ from typing import Callable
 
 import numpy as np
 
-from . import nvrtc
+from . import device as nvrtc
 
 log = logging.getLogger(__name__)
 

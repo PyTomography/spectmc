@@ -31,7 +31,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from ._engine import nvrtc
+from ._engine import device as nvrtc
 from .cache import cache_dir
 from .camera import digest
 
@@ -39,7 +39,7 @@ __all__ = ["BackProjector"]
 
 N_LEVELS, CELLS = 5, 5 * 16 * 16  # the pyramid: level l has 16 x 16 cells of 2^l bins
 VERSION = 1
-DEV = "cuda"
+DEV = nvrtc.TORCH_DEVICE  # "cuda" with an NVIDIA GPU; the CPU beside the Metal and CPU backends
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -430,7 +430,8 @@ class _SourceBackProjector:
         self.folder.mkdir(parents=True, exist_ok=True)
         raw = self.folder / "responses.npy"
         nodes = _lattice(axes)
-        torch.cuda.empty_cache()
+        if DEV == "cuda":
+            torch.cuda.empty_cache()
         t_sim = _simulate_responses(sim, geo, nodes, histories, raw, progress)
         t0 = time.perf_counter()
         K = np.load(raw, mmap_mode="r")
@@ -447,7 +448,8 @@ class _SourceBackProjector:
         np.savez(self.folder / "operator.npz", phi_u=phi_u.cpu().numpy(), coef_u=coef_u.cpu().numpy().astype(np.float16),
                  phi_s=phi_s.cpu().numpy(), coef_s=coef_s.cpu().numpy().astype(np.float16), info=json.dumps(info))
         del K, att, phase, amp, phi_s, coef_s, phi_u, coef_u
-        torch.cuda.empty_cache()
+        if DEV == "cuda":
+            torch.cuda.empty_cache()
         raw.unlink()                                                   # the uncompressed responses (GBs) are not kept
         self.info = {"from_cache": False}
 
@@ -579,7 +581,8 @@ class BackProjector:
             raise ValueError(f"projections must be [window, view, r, z] = "
                              f"{(self.n_windows, len(idx), self.geo.n_r, self.geo.n_z)}, got {tuple(g.shape)}")
         out = torch.stack([p.apply(g, idx) for p in self.parts])
-        torch.cuda.synchronize()
+        if DEV == "cuda":
+            torch.cuda.synchronize()
         self.seconds += time.perf_counter() - t0
         self.n_backprojections += 1
         if hasattr(projections, "detach"):

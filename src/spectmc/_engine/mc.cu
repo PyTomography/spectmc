@@ -181,10 +181,12 @@ __device__ __forceinline__ u32 rbits(Rng& r) {
 __device__ __forceinline__ float uni(Rng& r) {  // (0, 1)
     return ((float)(rbits(r) >> 8) + 0.5f) * (1.0f / 16777216.0f);
 }
+#ifndef SPECTMC_METAL  // the Metal backend (metal.py) has no double
 __device__ __forceinline__ double uni_d(Rng& r) {  // [0, 1)
     u64 a = rbits(r) >> 5, b = rbits(r) >> 6;
     return (double)(a * 67108864ull + b) * (1.0 / 9007199254740992.0);
 }
+#endif
 __device__ __forceinline__ float normal(Rng& r) {
     float u1 = uni(r), u2 = uni(r);
     return sqrtf(-2.f * __logf(u1)) * __cosf(TWO_PI * u2);
@@ -1428,9 +1430,13 @@ extern "C" __global__ void __launch_bounds__(128, 4) k_fd_camera(const __grid_co
 // the event centroid with the window shares of every window.
 // ---------------------------------------------------------------------------------------------------------------
 __device__ __forceinline__ float arf_h2f(unsigned short h) {
+#ifdef SPECTMC_NO_PTX  // the CPU and Metal backends (cpu.py, metal.py)
+    return spectmc_half_to_float(h);
+#else
     float f;
     asm("cvt.f32.f16 %0, %1;" : "=f"(f) : "h"(h));
     return f;
+#endif
 }
 
 // node i with g[i] <= x <= g[i + 1] (clamped to the grid), f = fraction toward g[i + 1]
