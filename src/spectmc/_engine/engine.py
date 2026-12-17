@@ -30,7 +30,7 @@ from typing import Callable, Sequence
 
 import numpy as np
 
-from . import nvrtc
+from . import device as nvrtc
 from .physics import EnergyResolution, HexLattice, Lines, acceptance_deg
 from .xsdata import GpuTables, build_tables, load_material
 

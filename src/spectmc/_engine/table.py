@@ -99,7 +99,7 @@ from typing import Any
 
 import numpy as np
 
-from . import nvrtc
+from . import device as nvrtc
 from .physics import HexLattice
 
 log = logging.getLogger(__name__)
